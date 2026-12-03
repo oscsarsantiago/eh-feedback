@@ -1,0 +1,24 @@
+{
+  "name": "eh-feedback/wp-plugin",
+  "description": "Eh? Feedback WordPress plugin (dev tooling only; nothing here ships in the zip)",
+  "license": "GPL-2.0-or-later",
+  "type": "project",
+  "require-dev": {
+    "squizlabs/php_codesniffer": "^3.13",
+    "wp-coding-standards/wpcs": "^3.1",
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+    "phpcompatibility/phpcompatibility-wp": "^2.1",
+    "phpunit/phpunit": "^9.6",
+    "yoast/phpunit-polyfills": "^1.1 || ^2.0 || ^3.0 || ^4.0"
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
+  },
+  "scripts": {
+    "lint": "phpcs",
+    "test": "php tests/run.php",
+    "test:wp": "phpunit"
+  }
+}

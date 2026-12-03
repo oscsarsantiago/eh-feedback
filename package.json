@@ -1,0 +1,21 @@
+{
+  "name": "eh-feedback",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Eh? Feedback: visual website feedback tool",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "packageManager": "npm@11.19.0",
+  "scripts": {
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present"
+  },
+  "workspaces": [
+    "dashboard",
+    "widget"
+  ],
+  "license": "GPL-2.0-or-later"
+}

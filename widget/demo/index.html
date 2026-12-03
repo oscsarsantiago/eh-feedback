@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eh? Feedback demo site</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; font-family: 'Space Grotesk', sans-serif; color: #222; background: #fffaf0; }
+    header { position: sticky; top: 0; background: #1f2937; color: #fff; padding: 14px 24px; display: flex; gap: 20px; }
+    header a { color: #fff; }
+    main { max-width: 760px; margin: 0 auto; padding: 24px; }
+    .hero { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; padding: 48px 24px; border-radius: 16px; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin: 16px 0; }
+    .secret { background: #fee2e2; padding: 8px; border-radius: 8px; }
+    .tall { height: 900px; }
+    label { display: block; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header><strong>Demo Bakery</strong><a href="#">Menu</a><a href="#">About</a><a href="#">Contact</a></header>
+  <main>
+    <section class="hero">
+      <h1 id="headline">Fresh bread, every morning</h1>
+      <p>This is a pretend website for trying the feedback button. Click "Feedback" at the bottom right.</p>
+    </section>
+    <div class="card">
+      <h2>Order a loaf</h2>
+      <p>These fields are hidden in the screenshot, and so is the pink box:</p>
+      <label>Name <input value="Jane Doe"></label>
+      <label>Card number <input value="4111 1111 1111 1111" autocomplete="off"></label>
+      <label>Password <input type="password" value="hunter2"></label>
+      <p class="secret" data-feedback-private>Private note: door code 1234</p>
+    </div>
+    <div class="card"><h2>About us</h2><p>We have been baking since 1998. <button id="oops" type="button">Make an error</button></p></div>
+    <div class="tall card"><h2>A long page</h2><p>Scroll down, then leave feedback. The picture shows only what you see on screen.</p></div>
+  </main>
+  <script>document.getElementById('oops').addEventListener('click', () => { console.error('Demo error: the oven API returned 500'); });</script>
+
+  <!-- The widget. In real use this is one script tag pointing at the built widget.js. -->
+  <script type="module" src="/src/index.ts"
+    data-project="pk_00000000000000000000000000000000"
+    data-api="http://localhost:8787"
+    data-turnstile-site-key="1x00000000000000000000AA"></script>
+  <script>
+    // Demo only: ?key=pk_... and ?api=http://localhost:8787 override the settings above (the module runs after this).
+    const q = new URLSearchParams(location.search), tag = document.querySelector('script[data-project]');
+    if (q.get('key')) tag.dataset.project = q.get('key');
+    if (q.get('api')) tag.dataset.api = q.get('api');
+  </script>
+</body>
+</html>

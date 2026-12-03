@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<ruleset name="Eh Feedback">
+	<description>WordPress Coding Standards for the Eh? Feedback plugin.</description>
+	<file>eh-feedback</file>
+	<arg name="extensions" value="php"/>
+	<arg value="ps"/>
+
+	<config name="minimum_wp_version" value="6.3"/>
+	<config name="testVersion" value="7.4-"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="eh-feedback"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<!-- Style only: alignment of "=>" and "=" is cosmetic. -->
+	<rule ref="Generic.Formatting.MultipleStatementAlignment"><severity>0</severity></rule>
+	<rule ref="WordPress.Arrays.MultipleStatementAlignment"><severity>0</severity></rule>
+
+	<!-- Our own tables (PLAN.md section W): WordPress has no API for them, so direct queries are
+	     the only way, and per-request caching is done where it matters (Eh_Feedback_Permissions).
+	     Values still always go through $wpdb->prepare (those sniffs stay on); table names come
+	     only from Eh_Feedback_Schema::table() and use the %i placeholder. -->
+	<rule ref="WordPress.DB.DirectDatabaseQuery"><severity>0</severity></rule>
+</ruleset>

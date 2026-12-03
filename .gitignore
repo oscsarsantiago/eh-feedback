@@ -1,0 +1,20 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.vite/
+coverage/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+widget/demo/out/
+wp-plugin/vendor/
+wp-plugin/composer.lock
+# Built files (made by npm run build)
+wp-plugin/eh-feedback/assets/eh-widget.js
+wp-plugin/eh-feedback/assets/eh-recorder.js
+wp-plugin/eh-feedback/assets/eh-player.js
+wp-plugin/eh-feedback/assets/eh-dashboard.js

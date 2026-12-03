@@ -99,7 +99,7 @@ None. The plugin does not use any external service.
 
 == Source code ==
 
-The files in `assets/` (the feedback button, the board, the screen recorder and the recording player) are built and compressed from human-readable TypeScript. The full source and the build steps are in the plugin's repository: https://github.com/oscsarsantiago/feedback-app (folders `widget/` and `dashboard/`; `npm ci`, then `npm run build -w widget` and `npm run build -w dashboard`). The PHP files are not compressed.
+The files in `assets/` (the feedback button, the board, the screen recorder and the recording player) are built and compressed from human-readable TypeScript. The full source and the build steps are in the plugin's public repository: https://github.com/oscsarsantiago/eh-feedback (folders `widget/` and `dashboard/`; `npm ci`, then `npm run build`). Building it gives byte-for-byte the same files. The PHP files are not compressed.
 
 The built files include these open-source libraries, all under GPL-compatible licences (MIT, ISC, BSD-3-Clause): rrweb (screen recording and replay, with its parts rrweb-snapshot, rrdom and postcss) and modern-screenshot. Their full licence texts are in `licenses.txt` inside the plugin. The board uses the React that comes with WordPress (it does not ship its own copy).
 

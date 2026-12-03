@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Eh? Feedback
- * Plugin URI:        https://github.com/oscsarsantiago/feedback-app
+ * Plugin URI:        https://github.com/oscsarsantiago/eh-feedback
  * Description:       Website feedback that stays on your own site: clients click anywhere, leave a comment, and a ticket lands on your board. No outside service needed.
  * Version:           0.15.4
  * Requires at least: 6.3
